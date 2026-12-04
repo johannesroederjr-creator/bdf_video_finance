@@ -3,7 +3,7 @@
 Das Video wird per Python-Code erzeugt: Die Aufnahme des Dashboards (`assets/aufnahme.mp4`) wird zugeschnitten, gezoomt, hervorgehoben und mit Texten versehen. Ergebnis: Video ohne Ton, 1920×1080, 30 Bilder/s.
 
 ## Einrichtung
-Python 3.10+, ffmpeg, dann `pip install -r requirements.txt`. Die Rohaufnahme als `assets/aufnahme.mp4` ablegen.
+Python 3.10+, ffmpeg, dann `pip install -r requirements.txt`. Die Rohaufnahme als `assets/aufnahme.mp4` ablegen, die neu gedrehte Sequenz Interaktive BWA (`Business Intelligence Demo Video_ab 4-41.mp4`, 04.12.2026) als `assets/aufnahme_bwa.mp4`.
 
 ## Video erzeugen
 | Wunsch | Befehl |

@@ -10,7 +10,7 @@ Aufbau eines Abschnitts (SPEC_B bis SPEC_E):
 Die Zeiten sind direkt die Zeiten im fertigen Video (ruhiges Tempo, Übersicht mit Titel mindestens 5 s).
 Rechtecke: R(x0, y0, x1, y1) in Pixeln des Original-Bildes (1920x1080).
 """
-from engine import R, GREEN, RED, ACC
+from engine import R, N, GREEN, RED, ACC
 
 DAUER = dict(einstieg=7.4, abfrage=25.0, abspann=8.4)
 
@@ -32,6 +32,7 @@ OPTS = ['Ergebnis- und Kostentreiber schneller verstehen', 'Liquiditätsengpäss
 
 def still(t, d): return dict(src=(t, t), out=d, freeze=True)
 def clip(a, b, d): return dict(src=(a, b), out=d)
+def bwa(c): return dict(c, q='bwa')    # Clip aus assets/aufnahme_bwa.mp4
 
 # ------------------------------------------------------------ 01 Überblick
 KPIS = R(360, 125, 1530, 245); MONAT = R(1480, 2, 1672, 78); HINWEIS = R(535, 6, 1405, 105)
@@ -44,13 +45,18 @@ SPEC_B = dict(label='01 · DER ÜBERBLICK', title='Ihr Finanz-Cockpit', clips=CL
 
 # ------------------------------------------------------------ 02 Ursachen
 SCHALTER = R(1205, 6, 1380, 88); TREIBER = R(1013, 188, 1848, 600); PERSONAL = R(1013, 266, 1848, 308)
-ZEILE = R(80, 168, 1092, 198); VERLAUF = R(110, 628, 1020, 998); KONTEN = R(1062, 628, 1815, 998)
-CL_C = [still(44.0, 5.0), clip(73.5, 77.5, 7.0), still(80.0, 8.0), clip(111.5, 115.2, 7.0), still(115.5, 11.0)]
+# neu gedrehte Sequenz Interaktive BWA (04.12.2026), Pixel der neuen Aufnahme
+FILTER = N(1410, 135, 1675, 402); ZEILE = N(84, 164, 1036, 192); VERLAUF = N(100, 612, 1025, 985)
+KONTEN = N(1040, 618, 1815, 975); TANT = N(1058, 737, 1812, 781)
+CL_C = [still(44.0, 5.0), clip(73.5, 77.5, 7.0), still(80.0, 8.0),
+        bwa(clip(4.5, 15.5, 15.0)), bwa(still(74.0, 7.0)), bwa(still(86.5, 16.0))]
 SPEC_C = dict(label='02 · DIE URSACHEN', title='Was treibt Ihr Ergebnis?', clips=CL_C, beats=[
     dict(t0=5.0, t1=11.8, zoom=R(900, 0, 1750, 300), rects=[SCHALTER], dim=False, say=['Vergleich umschalten:', 'Vorjahr oder Vormonat.'], side='left'),
     dict(t0=12.4, t1=19.8, zoom=TREIBER, rects=[PERSONAL], col=RED, say=['Die größte Belastung', 'ist sofort sichtbar.'], side='left', callout='Personalkosten: −11,2 Tsd. € vs. Vormonat'),
-    dict(t0=20.6, t1=26.6, rects=[ZEILE], dim=False, say=['Weiter in der BWA:', 'ein Klick auf die Position …'], side='bottom'),
-    dict(t0=27.2, t1=37.2, rects=[KONTEN], dim=False, say=['… und Sie sehen die Konten dahinter:', 'Tantiemen −13,6 Tsd. €.'], side='above')])
+    dict(t0=20.4, t1=34.6, rects=[FILTER], dim=False, say=['Ihre interaktive BWA:', 'Hauptgruppe wählen.'], side='below'),
+    dict(t0=35.2, t1=41.8, rects=[ZEILE], dim=False, say=['Ein Klick auf die Position …'], side='below', dy=195),
+    dict(t0=42.4, t1=49.2, zoom=VERLAUF, rects=[VERLAUF], say=['… zeigt die Entwicklung', 'über 12 Monate …'], side='above'),
+    dict(t0=49.8, t1=57.4, zoom=KONTEN, rects=[TANT], col=RED, say=['… und die Konten', 'dahinter.'], side='bottom', callout='Tantiemen: 13,6 Tsd. € Mehrbelastung')])
 
 # ------------------------------------------------------------ 03 Ausblick
 KENNZ = R(605, 45, 1530, 232); SZENARIO = R(1550, 695, 1838, 762); ANNAHMEN = R(1200, 695, 1838, 888)

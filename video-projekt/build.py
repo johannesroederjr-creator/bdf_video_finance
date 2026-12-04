@@ -13,21 +13,27 @@ from engine import *
 from inhalt import *
 
 SRC = str(ASSETS / 'aufnahme.mp4')
+
+def quelle(c):
+    """Datei und Zuschnitt eines Clips. q='bwa' = neu gedrehte Sequenz Interaktive BWA."""
+    if c.get('q') == 'bwa':
+        return str(ASSETS / 'aufnahme_bwa.mp4'), f'crop={BW}:{BH}:{BX}:0,scale={SW}:{SH}:flags=lanczos'
+    return SRC, f'crop={SW}:{SH}:{CX}:0'
 BASE = 1500 / SW             # Darstellungsgröße der Aufnahme in der Grundansicht
 HOME = ((SW / 2, SH / 2), (W / 2, 625.0), 1.0)
 
 # ------------------------------------------------------------ source reader
 def clip_frames(c):
-    n = int(round(c['out'] * FPS))
+    n = int(round(c['out'] * FPS)); src, crop = quelle(c)
     if c.get('freeze'):
-        r = subprocess.run(['ffmpeg', '-loglevel', 'error', '-ss', str(c['src'][0]), '-i', SRC, '-frames:v', '1', '-vf', f'crop={SW}:{SH}:{CX}:0',
+        r = subprocess.run(['ffmpeg', '-loglevel', 'error', '-ss', str(c['src'][0]), '-i', src, '-frames:v', '1', '-vf', crop,
                             '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], capture_output=True)
         im = Image.frombuffer('RGB', (SW, SH), r.stdout, 'raw', 'RGB', 0, 1)
         for _ in range(n): yield im
         return
     s, e = c['src']; sp = (e - s) / c['out']
-    p = subprocess.Popen(['ffmpeg', '-loglevel', 'error', '-ss', str(s), '-t', str(e - s), '-i', SRC, '-vf',
-                          f'crop={SW}:{SH}:{CX}:0,setpts=PTS/{sp},fps={FPS}', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
+    p = subprocess.Popen(['ffmpeg', '-loglevel', 'error', '-ss', str(s), '-t', str(e - s), '-i', src, '-vf',
+                          f'{crop},setpts=PTS/{sp},fps={FPS}', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
     last = None; sz = SW * SH * 3
     for _ in range(n):
         buf = p.stdout.read(sz)
@@ -328,7 +334,8 @@ def preview(picks):
             for c in cl:
                 if tt < acc + c['out'] or c is cl[-1]:
                     k = tt - acc; s, e = c['src']; ts = s + k * (e - s) / c['out'] if not c.get('freeze') else s
-                    r = subprocess.run(['ffmpeg', '-loglevel', 'error', '-ss', str(ts), '-i', SRC, '-frames:v', '1', '-vf', f'crop={SW}:{SH}:{CX}:0',
+                    src, crop = quelle(c)
+                    r = subprocess.run(['ffmpeg', '-loglevel', 'error', '-ss', str(ts), '-i', src, '-frames:v', '1', '-vf', crop,
                                         '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], capture_output=True)
                     fr = Image.frombuffer('RGB', (SW, SH), r.stdout, 'raw', 'RGB', 0, 1); break
                 acc += c['out']

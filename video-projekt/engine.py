@@ -14,6 +14,7 @@ TEMP.mkdir(exist_ok=True); OUT.mkdir(exist_ok=True)
 W, H, FPS = 1920, 1080, 30
 SW, SH = 1788, 1006           # Ausschnitt der Aufnahme: ohne schwarzen Rand links/rechts und ohne Registerleiste unten
 CX = 68                       # linker Rand des Ausschnitts im Original
+BX, BW, BH = 72, 1776, 999    # Ausschnitt der neuen BWA-Aufnahme (wird auf SW x SH skaliert)
 
 # ---- Farben (aus der Website betterdecisionsfaster.de) ----
 WHITE = (255, 255, 255)
@@ -45,6 +46,7 @@ def lerp2(a, b, t): return (a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t)
 
 # ---- Koordinaten-Hilfen: Rechtecke der Aufnahme (x0, y0, x1, y1) ----
 def R(x0, y0, x1, y1): return (x0 - CX, y0, x1 - CX, y1)   # Pixel des Original-Frames (1080p) -> zugeschnittenes Bild
+def N(x0, y0, x1, y1): return ((x0 - BX) * SW / BW, y0 * SH / BH, (x1 - BX) * SW / BW, y1 * SH / BH)   # neue BWA-Aufnahme
 def ctr(r): return ((r[0] + r[2]) / 2, (r[1] + r[3]) / 2)
 def union(rs): return (min(r[0] for r in rs), min(r[1] for r in rs), max(r[2] for r in rs), max(r[3] for r in rs))
 
