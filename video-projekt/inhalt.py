@@ -15,11 +15,11 @@ from engine import R, N, GREEN, RED, ACC
 DAUER = dict(einstieg=7.4, abfrage=25.0, abspann=8.4)
 
 T = dict(
-    siegel='TAGESAKTUELL', hinweis='Synthetische Beispieldaten',
+    siegel='IMMER AKTUELL', hinweis='Synthetische Beispieldaten',
     eyebrow='Management-Cockpit', titel='FINANCE INTELLIGENCE',
     claim='Ihre Buchhaltung weiß mehr. Machen Sie es sichtbar.',
-    frage1='Sie kennen Ihr Ergebnis. Aber wissen Sie auch,', frage2='ob Ihre Liquidität in den nächsten Wochen reicht?',
-    cta1='Entdecken Sie,', cta2='was in Ihren Finanzdaten steckt.', cta3='Tagesaktuell. Jederzeit abrufbar.',
+    frage1='Sie kennen Ihr Betriebsergebnis. Aber wissen Sie auch,', frage2='ob Ihre Liquidität in der nächsten Woche reicht?',
+    cta1='Entdecken Sie,', cta2='was in Ihren Finanzdaten steckt.', cta3='Immer aktuell – auf dem Desktop und mit mobiler App abrufbar.',
     button='30-Minuten-Dashboard-Schulterblick vereinbaren', domain='betterdecisionsfaster.de',
     ask_kicker='KURZ INNEHALTEN', ask_q1='Welcher Aspekt hat für Ihre Situation', ask_q2='die höchste Relevanz?',
     ask_warte='Nehmen Sie sich 10 Sekunden.', ask_antwort='Antworten Sie einfach mit der Nummer:',
@@ -38,7 +38,7 @@ def bwa(c): return dict(c, q='bwa')    # Clip aus assets/aufnahme_bwa.mp4
 KPIS = R(360, 125, 1530, 245); MONAT = R(1480, 2, 1672, 78); HINWEIS = R(535, 6, 1405, 105)
 CL_B = [still(1.0, 5.0), clip(7.0, 10.0, 6.0), still(13.0, 13.0)]
 SPEC_B = dict(label='01 · DER ÜBERBLICK', title='Ihr Finanz-Cockpit', clips=CL_B, beats=[
-    dict(t0=0.6, t1=4.6, say=['Tagesaktuell – und', 'jederzeit abrufbar.'], side='bottom', say_d=0.3),
+    dict(t0=0.6, t1=4.6, say=['Immer aktuell – auf dem Desktop', 'und mit mobiler App abrufbar.'], side='bottom', say_d=0.3),
     dict(t0=5.0, t1=12.0, zoom=R(360, 0, 1700, 365), rects=[MONAT], dim=False, say=['Monat wählen –', 'alle Kennzahlen reagieren sofort.'], side='bottom'),
     dict(t0=12.4, t1=17.8, zoom=HINWEIS, rects=[HINWEIS], say=['Der Management-Hinweis sagt', 'in Klartext, was sich verändert hat.'], side='below'),
     dict(t0=18.3, t1=23.4, rects=[KPIS], say=['Leistung, Ergebnis und Marge –', 'alles auf einen Blick.'], side='below')])
